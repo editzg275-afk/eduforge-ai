@@ -51,7 +51,8 @@ function cardStat(title, value, note, icon) {
 
 function homePage() {
   const name = safe(state.name.split(" ")[0] || "Learner");
-  const due = Math.max(0, state.cards.length - state.recall.reviewed);
+  const due = state.cards.length ? state.cards.length - (state.recall.reviewed % state.cards.length) : 0;
+  const topicsExplored = new Set(state.cards.map(card => card.topic.split(" · ")[0])).size;
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const day = new Intl.DateTimeFormat(undefined, { weekday: "long" }).format(new Date()).toUpperCase();
@@ -68,7 +69,7 @@ function homePage() {
     <div class="grid stats-grid">
       ${cardStat("Recall cards due", due, due ? "A quick review keeps ideas fresh" : "Nice work — you're all caught up", "▤")}
       ${cardStat("Recall accuracy", `${state.recall.reviewed ? Math.round(state.recall.correct / state.recall.reviewed * 100) : 0}%`, "Built from your review sessions", "◎")}
-      ${cardStat("Topics explored", "3", "Keep following your curiosity", "✧")}
+      ${cardStat("Topics explored", topicsExplored, "Keep following your curiosity", "✧")}
       ${cardStat("Study time this week", `${state.recall.reviewed * 5} min`, "Every focused moment counts", "◷")}
     </div>
     <div class="grid home-columns">
@@ -139,7 +140,7 @@ function progressPage() {
     <div class="grid stats-grid">${cardStat("Cards reviewed",total,"A strong habit starts small","▤")}${cardStat("Recall accuracy",`${accuracy}%`,"Based on your own review history","◎")}${cardStat("Subjects in your library",new Set(state.cards.map(card=>card.topic.split(" · ")[0])).size,"Curiosity has no single path","✧")}${cardStat("Next review","Today","A gentle nudge to revisit ideas","◷")}</div>
     <div class="grid progress-grid" style="margin-top:15px">
       <section class="panel chart-panel"><div class="panel-head"><div><h3>Your learning rhythm</h3><p>A sample weekly view — personal tracking starts on this device.</p></div><span class="eyebrow">THIS WEEK</span></div><div class="chart" aria-label="Illustrative activity chart">${bars.map((height,index)=>`<div class="bar-wrap"><div class="bar" style="height:${height}%"></div><span class="bar-label">${["M","T","W","T","F","S","S"][index]}</span></div>`).join("")}</div></section>
-      <section class="panel"><div class="panel-head"><div><h3>Recall confidence</h3><p>Your reviewed cards remembered</p></div></div><div class="donut-wrap"><div class="donut"><div class="donut-copy"><strong>${accuracy}%</strong><small>remembered</small></div></div></div><div class="notice">This is a practice signal, not a measure of your ability or worth. Your data stays in this browser.</div></section>
+      <section class="panel"><div class="panel-head"><div><h3>Recall confidence</h3><p>Your reviewed cards remembered</p></div></div><div class="donut-wrap"><div class="donut" style="background:conic-gradient(var(--purple) 0 ${accuracy}%,#eeedf7 ${accuracy}% 100%)"><div class="donut-copy"><strong>${accuracy}%</strong><small>remembered</small></div></div></div><div class="notice">This is a practice signal, not a measure of your ability or worth. Your data stays in this browser.</div></section>
       <section class="panel" style="grid-column:1/-1"><div class="panel-head"><div><h3>Topics in your library</h3><p>Pick one to keep exploring.</p></div><button class="text-button" data-page="learn">Open recall →</button></div><div class="subject-progress">${[...new Set(state.cards.map(card=>card.topic.split(" · ")[0]))].map((subject,index)=>`<div class="subject-row"><strong>${safe(subject)}</strong><span>${index === 0 && total ? "In progress" : "Ready to explore"}</span><div class="progress-track"><div class="progress-fill" style="width:${index === 0 && total ? Math.min(100,total*13) : 18}%"></div></div></div>`).join("")}</div></section>
     </div>`;
 }
@@ -340,5 +341,8 @@ function handleTool(tool) {
 
 document.querySelector("#today-label").textContent = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" }).format(new Date());
 document.querySelector("#sidebar-name").textContent = state.name;
-if (store.get("theme", "light") === "dark") document.body.classList.add("dark");
+if (store.get("theme", "light") === "dark") {
+  document.body.classList.add("dark");
+  document.querySelector('meta[name="theme-color"]').content = "#171824";
+}
 render();
