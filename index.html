@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <meta name="description" content="EDUFORGE helps you understand, remember, and grow." />
+    <title>EDUFORGE — Learn with intention</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="EDUFORGE home">
+          <span class="brand-mark">e</span>
+          <span>edu<span class="brand-strong">forge</span><small>LEARN WITH INTENTION</small></span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <nav class="primary-nav">
+          <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+          <button class="nav-item" data-page="tutor"><span class="nav-icon">✳</span>AI tutor</button>
+          <button class="nav-item" data-page="learn"><span class="nav-icon">▤</span>Learn</button>
+          <button class="nav-item" data-page="progress"><span class="nav-icon">◷</span>Progress</button>
+        </nav>
+        <div class="nav-label nav-label-spaced">YOUR SPACE</div>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">◎</span>My profile</button>
+        <div class="sidebar-bottom">
+          <div class="sidebar-tip">
+            <div class="tip-spark">✦</div>
+            <strong>Small steps add up.</strong>
+            <span>Every question you ask is progress.</span>
+            <button data-page="tutor">Ask your tutor <span>↗</span></button>
+          </div>
+          <button class="profile-chip" data-page="profile">
+            <span class="avatar">A</span>
+            <span class="profile-chip-copy"><strong id="sidebar-name">Alex Morgan</strong><small>Curious learner</small></span>
+            <span class="more">···</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">e</span><strong>eduforge</strong></div>
+          <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="crumb-current">Home</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="today-label"></span>
+            <button class="icon-button theme-toggle" aria-label="Toggle color theme" title="Toggle theme">☼</button>
+            <button class="top-avatar" data-page="profile" aria-label="Open profile">A</button>
+          </div>
+        </header>
+        <section id="view" class="view" tabindex="-1"></section>
+      </main>
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <button class="active" data-page="home"><span>⌂</span>Home</button>
+        <button data-page="tutor"><span>✳</span>Tutor</button>
+        <button data-page="learn"><span>▤</span>Learn</button>
+        <button data-page="progress"><span>◷</span>Progress</button>
+        <button data-page="profile"><span>◎</span>Profile</button>
+      </nav>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
